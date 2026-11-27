@@ -1,0 +1,20 @@
+{
+  "provider": "agnes-ai",
+  "base_url": "https://apihub.agnes-ai.com/v1",
+  "api_key_env": "AGNES_AI_API_KEY",
+  "updated_at": "2026-11-25",
+  "levels": {
+    "low": "agnes-2.5-flash",
+    "mid": "agnes-3.0-flash",
+    "high": "agnes-3.0-flash"
+  },
+  "latency_ms": {
+    "agnes-2.5-flash": 6422,
+    "agnes-3.0-flash": 4133
+  },
+  "verified_ok": [
+    "agnes-2.5-flash",
+    "agnes-3.0-flash"
+  ],
+  "notes": "每档 1 个模型。2026-11-25 实测：agnes-2.5-flash（仅reasoning，真免费）与 agnes-3.0-flash（快）可用；3.0-pro / 2.5-pro 403（需付费档）。20 rpm 硬限含图像。"
+}

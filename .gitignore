@@ -1,0 +1,15 @@
+# 运行态（不进库）
+config.yaml
+free_providers.json
+.env
+.env.bak-*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/

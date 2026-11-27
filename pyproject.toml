@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "free-models"
+version = "0.5.2"
+description = "免费 LLM 模型池：自适应排序、调用客户端、失效看门狗、额度扫描"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+free-models-scan = "free_models.token_scan:main"
+free-models-watchdog = "free_models.watchdog:main"
+free-models-scan-sources = "free_models.scan_sources:main"
+
+[tool.setuptools]
+packages = ["free_models", "free_models.adapters"]
+# scripts/ 下的同名文件是薄 shim（re-export main），保留 `python3 scripts/*.py` 旧路径可用；
+# 实现与 console 入口都在 free_models 包内。
+
+[tool.setuptools.package-data]
+# 随包分发 data/*.json（分级默认表 levels.json）
+free_models = ["data/*.json"]

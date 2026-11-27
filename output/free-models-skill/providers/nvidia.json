@@ -1,0 +1,20 @@
+{
+  "provider": "nvidia",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "api_key_env": "NVIDIA_API_KEY",
+  "updated_at": "2026-11-25",
+  "levels": {
+    "low": "minimaxai/minimax-m3.1-flash",
+    "mid": "minimaxai/minimax-m3.1-flash",
+    "high": "stepfun-ai/step-5-preview"
+  },
+  "latency_ms": {
+    "minimaxai/minimax-m3.1-flash": 1844,
+    "stepfun-ai/step-5-preview": 17361
+  },
+  "verified_ok": [
+    "minimaxai/minimax-m3.1-flash",
+    "stepfun-ai/step-5-preview"
+  ],
+  "notes": "每档 1 个模型。2026-11-25 实测：仅 minimax-m3.1-flash（快）与 step-5-preview（reasoning，慢）可用；旧 low/high（llama-3.2-11b / nemotron-3-super-120b）当日 410 已下架，glm-5.3-flash 超时，gemma-3-12b 404。推理模型 max_tokens 需给足(≥64)否则 content 为空。免费靠账号 credits，接口无 pricing 字段。"
+}

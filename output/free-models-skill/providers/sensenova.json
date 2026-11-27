@@ -1,0 +1,20 @@
+{
+  "provider": "sensenova",
+  "base_url": "https://token.sensenova.cn/v1",
+  "api_key_env": "SENSENOVA_API_KEY",
+  "updated_at": "2026-11-25",
+  "levels": {
+    "low": "sensenova-6.8-flash-lite",
+    "mid": "sensenova-6.8-flash",
+    "high": "sensenova-6.8-flash"
+  },
+  "latency_ms": {
+    "sensenova-6.8-flash-lite": 2032,
+    "sensenova-6.8-flash": 3516
+  },
+  "verified_ok": [
+    "sensenova-6.8-flash-lite",
+    "sensenova-6.8-flash"
+  ],
+  "notes": "每档 1 个模型。2026-11-25 实测：仅 6.8-flash-lite（仅reasoning）与 6.8-flash 可用；旧 mid/high（deepseek-v4-flash / glm-5.2）当日 400 已废，glm-5.3 / kimi-k3 / deepseek-flash 429 限流（非失效），u1.5-lite 404。Token Plan 聚合器 token.sensenova.cn/v1。"
+}

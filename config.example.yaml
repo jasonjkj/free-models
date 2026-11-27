@@ -1,0 +1,30 @@
+# config.example.yaml — 复制为 config.yaml 使用（config.yaml 已 gitignore）。
+#
+# 主后端兜底：免费后端全部失败时，是否再调一个「主接口」补一次。
+# 默认关闭（enabled: false）——独立项目不需要绑定某个生产主接口。
+# 需要时改成 true 并填全字段。
+main_backend:
+  enabled: false
+  name: main
+  base_url: https://your-endpoint.example.com/v1
+  model: your-model-id
+  api_key_env: MAIN_API_KEY
+  api_mode: chat_completions   # 或 codex_responses（OpenAI Responses API）
+
+# free_models 运行参数（全部可选；不配 → 走内部出厂默认值，行为与现状一致）。
+free_models:
+  default_level: mid           # create() 缺省档位：low / mid / high
+  timeout: 20                  # 单次后端调用超时（秒）
+  history_limit: 40            # 单会话缓存保留的最近消息条数
+  max_session_files: 10        # 落盘会话缓存文件上限
+
+  # 外层开关注入：按 name 覆盖 free_providers.json 里 provider 的启用/停用。
+  # enabled: false = 停用该 provider（即使 JSON 里未标 disabled）；
+  # enabled: true  = 强制启用（即使 JSON 里标了 disabled）。
+  # 整段不写 → 完全按 free_providers.json 行为。
+  # 想新增免费 provider：像 main_backend 一样填 base_url + 对 key 的环境变量名即可。
+  providers:
+    - name: openrouter
+      enabled: true
+    - name: nvidia
+      enabled: true

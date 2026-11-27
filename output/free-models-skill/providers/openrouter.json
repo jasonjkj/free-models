@@ -1,0 +1,20 @@
+{
+  "provider": "openrouter",
+  "base_url": "https://openrouter.ai/api/v1",
+  "api_key_env": "OPENROUTER_API_KEY",
+  "updated_at": "2026-10-18",
+  "levels": {
+    "low": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "mid": "xingchen-agi/xing4.0-29b-a4b:free",
+    "high": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "latency_ms": {
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 3702,
+    "xingchen-agi/xing4.0-29b-a4b:free": 10409
+  },
+  "verified_ok": [
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "xingchen-agi/xing4.0-29b-a4b:free"
+  ],
+  "notes": "每档 1 个模型基线。2026-11-25 /v1/models 列出 472 个、免费 14 个（含新增 ling-3.2-flash / particle-1 / flint-v1.0 / lfm-3-1.7b / nemotron-3.5-*:free 等）；但本环境 chat/completions 全被中继拦成 HTTP 400 'Request path cannot be relayed'，无法实测可用性，故保留旧 levels 未换。免费层有速率限制（429 属限流非失效）。换前在本环境重跑 refresh.py openrouter 实测。"
+}
