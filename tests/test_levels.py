@@ -24,8 +24,8 @@ def _isolate(tmp_path, monkeypatch):
 def test_shipped_default_map_loads(tmp_path, monkeypatch):
     _isolate(tmp_path, monkeypatch)
     lmap = levels.load_level_map()
-    assert lmap["nvidia"]["mid"] == "stepfun-ai/step-5-preview"
-    assert levels.level_model("sensenova", "mid") == "deepseek-v4-flash"
+    assert lmap["nvidia"]["mid"] == "minimaxai/minimax-m3.1-flash"
+    assert levels.level_model("sensenova", "mid") == "sensenova-6.8-flash"
     assert levels.level_model("nope", "mid") is None
 
 
@@ -35,7 +35,7 @@ def test_runtime_override_merges_over_default(tmp_path, monkeypatch):
         "providers": {"nvidia": {"mid": "custom-mid"}}}), encoding="utf-8")
     lmap = levels.load_level_map()
     assert lmap["nvidia"]["mid"] == "custom-mid"      # 运行时覆盖
-    assert lmap["nvidia"]["low"] == "meta/llama-3.2-11b-vision-instruct"  # 默认保留
+    assert lmap["nvidia"]["low"] == "minimaxai/minimax-m3.1-flash"  # 默认保留
     assert "openrouter" in lmap                        # 其他 provider 不受影响
 
 
@@ -44,16 +44,16 @@ def test_candidates_filters_by_level_and_orders_by_score(tmp_path, monkeypatch):
     monkeypatch.setattr(client, "get_key", lambda env: "k" if env else "")
     cfg = _write_cfg(tmp_path, [
         {"name": "nvidia", "base_url": "http://n", "api_key_env": "NVIDIA_API_KEY",
-         "weight": 1.0, "models": ["stepfun-ai/step-5-preview", "other-model"],
+         "weight": 1.0, "models": ["minimaxai/minimax-m3.1-flash", "other-model"],
          "models_detail": []},
         {"name": "sensenova", "base_url": "http://s", "api_key_env": "SENSENOVA_API_KEY",
-         "weight": 2.0, "models": ["deepseek-v4-flash"], "models_detail": []},
+         "weight": 2.0, "models": ["sensenova-6.8-flash"], "models_detail": []},
     ])
     monkeypatch.setattr(free_pool, "CONFIG_PATH", cfg)
     out = levels.candidates("mid")
     # 两 provider 的 mid 模型都命中；sensenova 权重高 → 排前；nvidia 的 other-model 未命中被剔除
     assert [b["name"] for b in out] == ["sensenova", "nvidia"]
-    assert {b["model"] for b in out} == {"deepseek-v4-flash", "stepfun-ai/step-5-preview"}
+    assert {b["model"] for b in out} == {"sensenova-6.8-flash", "minimaxai/minimax-m3.1-flash"}
 
 
 def test_candidates_fallback_when_no_level_match(tmp_path, monkeypatch):

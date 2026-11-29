@@ -1,25 +1,25 @@
 {
-  "_comment": "免费模型分级默认表（每档 1 个模型 id）。随包分发（package_data），非密钥、功能必需。运行时可用 $FREE_MODELS_HOME/free_levels.json 覆盖/追加。来源：skill 产物 output/free-models-skill/providers/*.json（2026-10-18）。免费模型轮换快，用前按 skills/free-models-skill/SKILL.md §2 重查。",
+  "_comment": "免费模型分级默认表（每档 1 个模型 id）。随包分发（package_data），非密钥、功能必需。运行时可用 $FREE_MODELS_HOME/free_levels.json 覆盖/追加。来源：skill 产物 output/free-models-skill/providers/*.json（2026-11-29 复测对齐）。免费模型轮换快，用前按 skills/free-models-skill/SKILL.md §2 重查。",
   "providers": {
     "openrouter": {
       "low": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "mid": "xingchen-agi/xing4.0-29b-a4b:free",
+      "mid": "particle-ai/particle-1:free",
       "high": "nvidia/nemotron-3-ultra-550b-a55b:free"
     },
     "nvidia": {
-      "low": "meta/llama-3.2-11b-vision-instruct",
-      "mid": "stepfun-ai/step-5-preview",
-      "high": "nvidia/nemotron-3-super-120b-a12b"
+      "low": "minimaxai/minimax-m3.1-flash",
+      "mid": "minimaxai/minimax-m3.1-flash",
+      "high": "stepfun-ai/step-5-preview"
     },
     "sensenova": {
       "low": "sensenova-6.8-flash-lite",
-      "mid": "deepseek-v4-flash",
-      "high": "glm-5.2"
+      "mid": "sensenova-6.8-flash",
+      "high": "sensenova-6.8-flash"
     },
     "agnes-ai": {
       "low": "agnes-2.5-flash",
       "mid": "agnes-3.0-flash",
-      "high": "agnes-3.0-pro"
+      "high": "agnes-3.0-flash"
     }
   }
 }

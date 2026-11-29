@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-18",
+  "updated_at": "2026-11-29",
   "note": "provider 查询注册表。范围由用户指定，只保留 4 个：openrouter / nvidia / sensenova / agnes-ai。字段值以仓内一手来源为准（config.example.json / free_models/adapters / CANDIDATES），不要凭猜。",
   "providers": {
     "openrouter": {
@@ -30,7 +30,7 @@
       "machine_readable": true,
       "docs_url": "https://platform.sensenova.cn",
       "free_signal": "响应里 pricing.prompt == \"0\"（Token Plan 聚合器，7 个模型全免费）",
-      "notes": "日日新已迁到 Token Plan 聚合器 token.sensenova.cn/v1；模型名换新（deepseek-v4-flash/glm-5.2/kimi-k3 等），老 api.sensenova.cn/v1/llm/* 与 SenseChat-5.x 已废。"
+      "notes": "日日新已迁到 Token Plan 聚合器 token.sensenova.cn/v1；2026-11-29 实测可用 sensenova-6.8-flash / -flash-lite（均 reasoning）；旧 deepseek-v4-flash / glm-5.2 等已 400/429，老 api.sensenova.cn/v1/llm/* 与 SenseChat-5.x 已废。"
     },
     "agnes-ai": {
       "base_url": "https://apihub.agnes-ai.com/v1",

@@ -42,8 +42,10 @@
 |---|---|---|---|
 | **openrouter** | https://openrouter.ai/models?max_price=0 | `pricing.prompt=="0"` 或 id 以 `:free` 结尾；也可直接用免路由 `openrouter/free`。规则=每日额度+RPM/TPM+高峰排队（今日 429、明早又能用） | ✅ 免 key（唯一） |
 | **nvidia** | https://build.nvidia.com/models | 页面标 Free + **免费 credits（注册赠 1,000，按额度免费）**；全模型共享 40 req/min；`nvapi-` 前缀 key | ✅ 需 key |
-| **sensenova**（日日新） | https://platform.sensenova.cn | **时长制配额**（非 token 制）：DeepSeek V4 Flash=5h/150、Flash-Lite=5h/1,500，重置未知 | ❌ 看网页 |
-| **agnes-ai** | https://wiki.agnes-ai.com/ | OpenAI 兼容；**真免费仅 `agnes-2.5-flash`**（入出 $0），20 rpm 硬限含图像；`2.0-flash` 已废弃 | ✅ 需 key |
+| **sensenova**（日日新） | https://platform.sensenova.cn | **时长制配额**（非 token 制）；当前模型 `sensenova-6.8-flash` / `-flash-lite`（均 reasoning），重置周期未知 | ❌ 看网页 |
+| **agnes-ai** | https://wiki.agnes-ai.com/ | OpenAI 兼容；实测可用 `agnes-2.5-flash`（真免费，入出 $0）/ `agnes-3.0-flash`；`pro` 系需付费，20 rpm 硬限含图像；`2.0-flash` 已废弃 | ✅ 需 key |
+
+> 基线：2026-11-29 实测（openrouter 免费 13 个、20 RPM / 50 RPD；各家三档模型见 `output/`）。免费清单轮换快，用前按 §1 重跑 `refresh.py`。
 
 > 查的时候重点看三样：**定价是不是 0**、**有没有速率限制（req/min、req/day）**、**有没有有效期/额度上限**。三者中任一不确定，就按 §4 实测。
 
