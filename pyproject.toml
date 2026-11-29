@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "free-models"
-version = "0.5.2"
+version = "0.5.3"
 description = "免费 LLM 模型池：自适应排序、调用客户端、失效看门狗、额度扫描"
 readme = "README.md"
 license = { text = "MIT" }

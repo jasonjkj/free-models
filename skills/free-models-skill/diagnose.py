@@ -7,10 +7,10 @@
   3) 错误码归类：401/403/404/429/5xx/timeout → 直接给结论
 
 用法：
-    python3 .skills/free-models-skill/diagnose.py                 # 诊断全部 provider
-    python3 .skills/free-models-skill/diagnose.py nvidia          # 只诊断一个
-    python3 .skills/free-models-skill/diagnose.py nvidia --models openai/gpt-oss-20b,meta/llama-3.2-90b-vision-instruct
-    python3 .skills/free-models-skill/diagnose.py --timeout 25
+    python3 skills/free-models-skill/diagnose.py                 # 诊断全部 provider
+    python3 skills/free-models-skill/diagnose.py nvidia          # 只诊断一个
+    python3 skills/free-models-skill/diagnose.py nvidia --models openai/gpt-oss-20b,meta/llama-3.2-90b-vision-instruct
+    python3 skills/free-models-skill/diagnose.py --timeout 25
 
 key 查找顺序：$FREE_MODELS_HOME/.env → 仓根 .env → 环境变量。只读值发请求，不打印值。
 纯 stdlib，无第三方依赖；复用 bench_free 的 get_key / probe。

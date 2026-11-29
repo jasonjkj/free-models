@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """query_provider.py — 按注册表直接查某 provider 的模型清单（免费模型快速查询）。
 
-这是「固化查询」的机读通道：先用 .skills/free-models-skill/provider-sources.json 里记的
+这是「固化查询」的机读通道：先用 skills/free-models-skill/provider-sources.json 里记的
 models_endpoint 打接口拿模型清单（能机读价格的就顺手判免费），不再每次去官网撒网。
 对 models_endpoint = none 的 provider，直接提示去看其 docs_url。
 
 用法：
-    python3 .skills/free-models-skill/query_provider.py                 # 列出注册表全部 provider 的查询入口
-    python3 .skills/free-models-skill/query_provider.py openrouter      # 打接口列出模型（免 key，会标出免费）
-    python3 .skills/free-models-skill/query_provider.py zhipu           # 无名列接口 → 提示去看 docs_url
-    python3 .skills/free-models-skill/query_provider.py openrouter --json
+    python3 skills/free-models-skill/query_provider.py                 # 列出注册表全部 provider 的查询入口
+    python3 skills/free-models-skill/query_provider.py openrouter      # 打接口列出模型（免 key，会标出免费）
+    python3 skills/free-models-skill/query_provider.py zhipu           # 无名列接口 → 提示去看 docs_url
+    python3 skills/free-models-skill/query_provider.py openrouter --json
 
 key 查找：$FREE_MODELS_HOME/.env → 仓根 .env → 环境变量。只读值不打印。纯 stdlib。
 """

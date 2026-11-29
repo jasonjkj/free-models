@@ -5,10 +5,10 @@
 输出「provider | model | 耗时ms | 成败」，用于给 SKILL.md §3 的档位判定提供实测延迟。
 
 用法：
-    python3 .skills/free-models-skill/bench_free.py            # 测全部 provider
-    python3 .skills/free-models-skill/bench_free.py --provider openrouter
-    python3 .skills/free-models-skill/bench_free.py --json      # 输出 JSON，便于回填 latency_ms
-    python3 .skills/free-models-skill/bench_free.py --timeout 20
+    python3 skills/free-models-skill/bench_free.py            # 测全部 provider
+    python3 skills/free-models-skill/bench_free.py --provider openrouter
+    python3 skills/free-models-skill/bench_free.py --json      # 输出 JSON，便于回填 latency_ms
+    python3 skills/free-models-skill/bench_free.py --timeout 20
 
 key 查找顺序：$FREE_MODELS_HOME/.env → 仓根 .env → 环境变量。只读 key 名对应值用于发请求，不打印值。
 纯 stdlib，无第三方依赖。
@@ -21,7 +21,7 @@ import time
 import urllib.error
 import urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__))          # .skills/free-models-skill
+HERE = os.path.dirname(os.path.abspath(__file__))          # skills/free-models-skill
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 # 本 skill 的输出目录：output/（小写）下的同名文件夹
 OUTPUT_DIR = os.path.join(REPO_ROOT, "output", "free-models-skill")

@@ -5,7 +5,7 @@
 
 ## 目录约定
 
-- **本 skill（定义/手册）**：`.skills/free-models-skill/`
+- **本 skill（定义/手册）**：`skills/free-models-skill/`
   - `SKILL.md` —— 本手册
   - `provider-sources.json` —— **provider 查询注册表**（固化各源地址/机读端点/免费判据）
   - `query_provider.py` —— 按注册表打机读接口查模型（免费查询快速通道）
@@ -49,14 +49,14 @@
 
 ### 2.1 机读快速通道（优先走这条，别每次重新撒网）
 
-各 provider 的查询地址/接口**已固化**在 `.skills/free-models-skill/provider-sources.json`
+各 provider 的查询地址/接口**已固化**在 `skills/free-models-skill/provider-sources.json`
 （字段：`models_endpoint` / `auth` / `docs_url` / `free_signal` / `notes`）。查询时直接跑：
 
 ```bash
-python3 .skills/free-models-skill/query_provider.py              # 列出全部 provider 的查询入口
-python3 .skills/free-models-skill/query_provider.py openrouter   # 打接口列模型（免 key，自动标出免费）
-python3 .skills/free-models-skill/query_provider.py nvidia       # 无接口 → 提示去看 docs_url
-python3 .skills/free-models-skill/diagnose.py nvidia             # 诊断：key 是否有效 + 模型是否可用 + 错误码归类
+python3 skills/free-models-skill/query_provider.py              # 列出全部 provider 的查询入口
+python3 skills/free-models-skill/query_provider.py openrouter   # 打接口列模型（免 key，自动标出免费）
+python3 skills/free-models-skill/query_provider.py nvidia       # 无接口 → 提示去看 docs_url
+python3 skills/free-models-skill/diagnose.py nvidia             # 诊断：key 是否有效 + 模型是否可用 + 错误码归类
 ```
 
 - **有 `models_endpoint` 的**：直接打接口拿模型清单；`auth=none` 的免 key（当前仅 openrouter）。
@@ -114,10 +114,10 @@ curl -sS -m 20 https://<base_url>/chat/completions \
 **一键刷新（推荐）** —— 把「查 → 测 → 回填」串成一条命令：
 
 ```bash
-python3 .skills/free-models-skill/refresh.py                  # 刷新全部 provider（只探测，不写盘）
-python3 .skills/free-models-skill/refresh.py nvidia           # 单个 provider
-python3 .skills/free-models-skill/refresh.py nvidia --models a,b   # 额外探测候选模型
-python3 .skills/free-models-skill/refresh.py nvidia --apply    # 回填 latency_ms / verified_ok / updated_at
+python3 skills/free-models-skill/refresh.py                  # 刷新全部 provider（只探测，不写盘）
+python3 skills/free-models-skill/refresh.py nvidia           # 单个 provider
+python3 skills/free-models-skill/refresh.py nvidia --models a,b   # 额外探测候选模型
+python3 skills/free-models-skill/refresh.py nvidia --apply    # 回填 latency_ms / verified_ok / updated_at
 ```
 
 > `refresh.py` **只回填实测数据，不自动改档位** —— 低/中/高仍按 §3 规则由人来挑。
@@ -125,9 +125,9 @@ python3 .skills/free-models-skill/refresh.py nvidia --apply    # 回填 latency_
 **单纯测速**：
 
 ```bash
-python3 .skills/free-models-skill/bench_free.py                    # 测 output 下 providers/*.json 的全部模型
-python3 .skills/free-models-skill/bench_free.py --provider openrouter
-python3 .skills/free-models-skill/bench_free.py --json             # 输出 JSON，便于回填
+python3 skills/free-models-skill/bench_free.py                    # 测 output 下 providers/*.json 的全部模型
+python3 skills/free-models-skill/bench_free.py --provider openrouter
+python3 skills/free-models-skill/bench_free.py --json             # 输出 JSON，便于回填
 ```
 
 输出：`provider | model | 耗时ms | 成败`（失败附状态码/异常名）。
@@ -193,7 +193,7 @@ call("nvidia", "<model>", "ping")         # 高阶：直传 provider + 模型名
 - `verified_ok`（可选）记录 §4 实测通过的模型 id。
 - **只放 `api_key_env`（变量名），绝不放 key 值**（安全红线，见 §8）。
 - 每次更新都改 `updated_at`。
-- **改完产物跑一次自检**：`python3 .skills/free-models-skill/check_output.py`
+- **改完产物跑一次自检**：`python3 skills/free-models-skill/check_output.py`
   —— 校验「每档 1 个非空字符串 + 字段齐全 + 无内联密钥」，输出 `N/M 合规`，退出码 0 才算通过（可当提交前门禁）。
 - **同步进随包默认表**：把各 `providers/<provider>.json` 的 `levels` 汇总写进
   `free_models/data/levels.json`（shape：`{"providers": {"<name>": {"low":…,"mid":…,"high":…}}}`），

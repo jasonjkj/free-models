@@ -7,7 +7,7 @@
 - 运行态与代码分离：所有密钥/状态放 `FREE_MODELS_HOME`，仓库内只留示例
 - 主接口兜底**默认关闭**，不会把某个生产后端悄悄绑进来
 
-> **开源版本 `0.5.2`**（见 `pyproject.toml` / `free_models/__init__.py`）。纯 stdlib + `pyyaml`，
+> **开源版本 `0.5.3`**（见 `pyproject.toml` / `free_models/__init__.py`）。纯 stdlib + `pyyaml`，
 > 零私有依赖；运行态与代码分离，仓库只含示例。
 
 ---
@@ -76,7 +76,7 @@ free-models/
 ## 安装
 
 ```bash
-cd ~/workspace/free-models
+cd free-models
 pip install -r requirements.txt        # 或: pip install -e .
 pip install -r requirements-dev.txt    # 跑测试才需要
 ```
@@ -92,7 +92,7 @@ pip install -r requirements-dev.txt    # 跑测试才需要
 作为其他项目的依赖（公开仓，按 tag 固定）：
 
 ```bash
-pip install "free-models @ git+https://github.com/jasonjkj/free-models.git@v0.5.2"
+pip install "free-models @ git+https://github.com/jasonjkj/free-models.git@v0.5.3"
 ```
 
 数据目录由 `FREE_MODELS_HOME` 指定。
@@ -317,7 +317,7 @@ main_backend:
 本包为独立库，任何项目按 tag 引入即可：
 
 ```bash
-pip install "free-models @ git+https://github.com/jasonjkj/free-models.git@v0.5.2"
+pip install "free-models @ git+https://github.com/jasonjkj/free-models.git@v0.5.3"
 ```
 
 - 数据目录由 `FREE_MODELS_HOME` 指定（缺省 `~/.config/free-models`）。
@@ -356,6 +356,8 @@ adapter 分派/免 key/未知 adapter 容错）、看门狗（OK/FIX/ALERT/空�
 - **已完成**：核心模块 + 全离线测试 + 文档；打包（`free_models` 包 + `free-models-*` console 入口）；
   对外调用 API `free_models.api`（`create` 柯里化工厂 / `call` 高阶直调）+ 分级解析 `free_models.levels`
   + 随包分级表 `data/levels.json`；运行参数外层可配（`config.yaml` 的 `free_models:` 段，内置出厂默认）。
+- **v0.5.3**：技能目录 `.skills/` → `skills/`（与宿主命名一致），同步修正文档与脚本内的路径引用；
+  安装章节的目录示例改为通用写法，不再写本机绝对路径。
 - **v0.5.2**：移除一个绕过服务商访问控制的三方适配器（实现 / 门禁数据 / 示例 provider / 相关测试），
   池子只保留纯 OpenAI 兼容 provider；非兼容后端仍可经自定义 adapter 扩展。
 

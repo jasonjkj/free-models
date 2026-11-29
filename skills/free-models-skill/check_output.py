@@ -8,7 +8,7 @@
   - **安全红线**：只允许 api_key_env（变量名），不得出现疑似内联密钥的字段
 
 用法：
-    python3 .skills/free-models-skill/check_output.py
+    python3 skills/free-models-skill/check_output.py
 退出码：0 = 全部合规；1 = 有问题（可当提交前门禁）。
 纯 stdlib，无第三方依赖。
 """

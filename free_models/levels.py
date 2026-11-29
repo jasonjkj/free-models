@@ -11,7 +11,7 @@
 (provider, model)，按 `free_pool` 实时排序分降序返回。**某档无匹配 → 回退全池**（best-effort，
 不抛异常，保证没有分级配置时也能用）。
 
-分级语义（见 `.skills/free-models-skill/SKILL.md` §3）：
+分级语义（见 `skills/free-models-skill/SKILL.md` §3）：
   low  = 几 B 小模型（翻译/抽取）；mid = 主流通用（**默认档**）；high = 大参数/推理型（救急）。
 """
 from __future__ import annotations

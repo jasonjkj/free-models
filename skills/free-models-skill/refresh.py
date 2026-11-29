@@ -11,11 +11,11 @@
    **遇 429 时别急着 `--apply`**，隔一会儿重跑再回填。
 
 用法：
-    python3 .skills/free-models-skill/refresh.py                     # 刷新全部 provider（只探测，不写盘）
-    python3 .skills/free-models-skill/refresh.py nvidia              # 单个
-    python3 .skills/free-models-skill/refresh.py nvidia --models openai/gpt-oss-20b,z-ai/glm-5.3-flash
-    python3 .skills/free-models-skill/refresh.py nvidia --apply      # 回填实测结果
-    python3 .skills/free-models-skill/refresh.py --timeout 25
+    python3 skills/free-models-skill/refresh.py                     # 刷新全部 provider（只探测，不写盘）
+    python3 skills/free-models-skill/refresh.py nvidia              # 单个
+    python3 skills/free-models-skill/refresh.py nvidia --models openai/gpt-oss-20b,z-ai/glm-5.3-flash
+    python3 skills/free-models-skill/refresh.py nvidia --apply      # 回填实测结果
+    python3 skills/free-models-skill/refresh.py --timeout 25
 
 key 查找顺序：$FREE_MODELS_HOME/.env → 仓根 .env → 环境变量（只读值发请求，不打印值）。
 纯 stdlib，无第三方依赖；复用 bench_free 的 get_key / probe。
