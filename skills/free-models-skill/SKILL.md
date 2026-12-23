@@ -45,7 +45,16 @@
 | **sensenova**（日日新） | https://platform.sensenova.cn | **时长制配额**（非 token 制）；当前模型 `sensenova-6.8-flash` / `-flash-lite`（均 reasoning），重置周期未知 | ❌ 看网页 |
 | **agnes-ai** | https://wiki.agnes-ai.com/ | OpenAI 兼容；实测可用 `agnes-2.5-flash`（真免费，入出 $0）/ `agnes-3.0-flash`；`pro` 系需付费，20 rpm 硬限含图像；`2.0-flash` 已废弃 | ✅ 需 key |
 
-> 基线：2026-11-29 实测（openrouter 免费 13 个、20 RPM / 50 RPD；各家三档模型见 `output/`）。免费清单轮换快，用前按 §1 重跑 `refresh.py`。
+> 基线：**2026-12-21 实测**（Windows / Mac 两台各跑一遍，结论一致，`refresh.py --timeout 12~15`）——
+> `openrouter` 484~488 个模型中免费 **18** 个（20 RPM / 50 RPD，三档见 `output/`）；
+> `sensenova` 7 个模型、无 pricing=0，但 `sensenova-6.8-flash` / `-flash-lite` 实测可用（1.7~2.4s）；
+> `nvidia` `/models` 能列 33 个但免费标 **0**，两个档位模型 chat 全部 12~15s 超时 → 两台机器都不可用；
+> `agnes-ai` 列模型与 chat 全 `URLError`（直连不可达）→ 两台机器都不可用。
+> 免费清单轮换快，用前按 §1 重跑 `refresh.py`。
+>
+> **换档只看实测，别信历史 JSON**：2026-12-21 这轮就换掉了两处——`particle-ai/particle-1:free` 404 下架、
+> `nvidia/nemotron-3-ultra-550b-a55b:free` 报 400/404，替代为 `nemotron-3.5-super-vl:free`（mid）与
+> `openrouter/free` 免路由（high，自动挑免费模型救急）。
 
 > 查的时候重点看三样：**定价是不是 0**、**有没有速率限制（req/min、req/day）**、**有没有有效期/额度上限**。三者中任一不确定，就按 §4 实测。
 

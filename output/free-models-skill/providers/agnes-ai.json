@@ -2,7 +2,7 @@
   "provider": "agnes-ai",
   "base_url": "https://apihub.agnes-ai.com/v1",
   "api_key_env": "AGNES_AI_API_KEY",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-21",
   "levels": {
     "low": "agnes-2.5-flash",
     "mid": "agnes-3.0-flash",
@@ -12,9 +12,6 @@
     "agnes-2.5-flash": 2543,
     "agnes-3.0-flash": 1947
   },
-  "verified_ok": [
-    "agnes-2.5-flash",
-    "agnes-3.0-flash"
-  ],
-  "notes": "每档 1 个模型。2026-11-29 复测两项均可用（2.5s / 1.9s），档位不变。2026-11-25 背景：agnes-2.5-flash（仅reasoning，真免费）与 agnes-3.0-flash（快）可用；3.0-pro / 2.5-pro 403（需付费档）。20 rpm 硬限含图像。"
+  "verified_ok": [],
+  "notes": "⚠ 2026-12-21 复测（Windows / Mac 两台一致）：apihub.agnes-ai.com 列模型与 chat 请求全部 URLError（直连不可达，历史上多次同症状）→ 两台机器都不可用。20 rpm 硬限含图像；3.0-pro / 2.5-pro 需付费档（403）。模型 id 本身仍有效，网络条件变化后可直接原样复测。"
 }

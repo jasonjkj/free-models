@@ -1,10 +1,10 @@
 {
-  "_comment": "免费模型分级默认表（每档 1 个模型 id）。随包分发（package_data），非密钥、功能必需。运行时可用 $FREE_MODELS_HOME/free_levels.json 覆盖/追加。来源：skill 产物 output/free-models-skill/providers/*.json（2026-11-29 复测对齐）。免费模型轮换快，用前按 skills/free-models-skill/SKILL.md §2 重查。",
+  "_comment": "免费模型分级默认表（每档 1 个模型 id）。随包分发（package_data），非密钥、功能必需。运行时可用 $FREE_MODELS_HOME/free_levels.json 覆盖/追加。来源：skill 产物 output/free-models-skill/providers/*.json（2026-12-21 复测对齐：openrouter 两个坏档已换；nvidia / agnes-ai 两台机器均不可达，仅留记录）。免费模型轮换快，用前按 skills/free-models-skill/SKILL.md §2 重查。",
   "providers": {
     "openrouter": {
       "low": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "mid": "particle-ai/particle-1:free",
-      "high": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      "mid": "nvidia/nemotron-3.5-super-vl:free",
+      "high": "openrouter/free"
     },
     "nvidia": {
       "low": "minimaxai/minimax-m3.1-flash",

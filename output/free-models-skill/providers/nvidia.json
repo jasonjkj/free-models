@@ -2,7 +2,7 @@
   "provider": "nvidia",
   "base_url": "https://integrate.api.nvidia.com/v1",
   "api_key_env": "NVIDIA_API_KEY",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-21",
   "levels": {
     "low": "minimaxai/minimax-m3.1-flash",
     "mid": "minimaxai/minimax-m3.1-flash",
@@ -12,9 +12,6 @@
     "minimaxai/minimax-m3.1-flash": 2214,
     "stepfun-ai/step-5-preview": 2084
   },
-  "verified_ok": [
-    "minimaxai/minimax-m3.1-flash",
-    "stepfun-ai/step-5-preview"
-  ],
-  "notes": "每档 1 个模型。2026-11-29 复测两项均可用（2.2s / 2.1s），档位不变。2026-11-25 实测背景：旧 low/high（llama-3.2-11b / nemotron-3-super-120b）410 已下架，glm-5.3-flash 超时，gemma-3-12b 404；推理模型 max_tokens 需给足(≥64)否则 content 为空。免费靠账号 credits，接口无 pricing 字段。"
+  "verified_ok": [],
+  "notes": "⚠ 2026-12-21 复测（Windows / Mac 两台一致）：`/models` 能列 33 个模型，但免费标 0；两个档位模型（minimax-m3.1-flash / step-5-preview）chat 请求 12~15s 全部超时 → 两台机器都不可用。档位仅留作记录，勿据此接入。此前背景：旧 low/high（llama-3.2-11b / nemotron-3-super-120b）410 已下架；免费靠账号 credits，接口无 pricing 字段；推理模型 max_tokens 需给足(≥64)否则 content 为空。"
 }

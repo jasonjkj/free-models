@@ -2,21 +2,25 @@
   "provider": "openrouter",
   "base_url": "https://openrouter.ai/api/v1",
   "api_key_env": "OPENROUTER_API_KEY",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-21",
   "levels": {
     "low": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "mid": "particle-ai/particle-1:free",
-    "high": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    "mid": "nvidia/nemotron-3.5-super-vl:free",
+    "high": "openrouter/free"
   },
   "latency_ms": {
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 1734,
-    "particle-ai/particle-1:free": 1443,
-    "nvidia/nemotron-3-ultra-550b-a55b:free": 3139
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 2423,
+    "nvidia/nemotron-3.5-super-vl:free": 1707,
+    "openrouter/free": 3174,
+    "nvidia/nemotron-3.5-lightning:free": 5578,
+    "liquid/lfm-3-1.7b:free": 8925
   },
   "verified_ok": [
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "particle-ai/particle-1:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free"
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/free",
+    "liquid/lfm-3-1.7b:free",
+    "nvidia/nemotron-3.5-lightning:free"
   ],
-  "notes": "每档 1 个模型基线。2026-11-29 实测：475 个模型中免费 13 个；旧 mid `xingchen-agi/xing4.0-29b-a4b:free` 已 404，换成 `particle-ai/particle-1:free`（基于 DeepSeek V4.1 Flash 的 agentic coding 模型，1M 上下文，1.4s 可用）；low / high 沿用并复测通过。其余候选：nemotron-3.5-lightning / flint-v1.0 可用但仅 reasoning，gemma-4-31b 429、gemma-4-26b 400、ernie-5.5 429。免费层 20 RPM / 50 RPD，429 属限流非失效。"
+  "notes": "每档 1 个模型基线。2026-12-21 复测（Windows / Mac 两台各跑一遍，结论一致）：484~488 个模型中免费 18 个。旧 mid `particle-ai/particle-1:free` 已 404 下架、旧 high `nvidia/nemotron-3-ultra-550b-a55b:free` 报 400/404，两处都换掉：mid → `nemotron-3.5-super-vl:free`（2.4~3.5s，有正文）、high → `openrouter/free` 免路由（4.8~6.8s，仅 reasoning，自动挑免费模型救急）；low 沿用 `nemotron-3-nano-omni-30b-a3b-reasoning:free`（1.8~2.0s，有正文）。其余实测：lightning 5.6s、lfm-3-1.7b 8.9s 均仅 reasoning（太小/太慢，不入档）；glm-5.3、gemma-4-31b、gemma-4-26b 本轮 429 限流（非失效，隔时复测）。延迟取本轮两台实测的保守值。免费层 20 RPM / 50 RPD。"
 }

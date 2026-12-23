@@ -10,7 +10,8 @@
     python3 skills/free-models-skill/bench_free.py --json      # 输出 JSON，便于回填 latency_ms
     python3 skills/free-models-skill/bench_free.py --timeout 20
 
-key 查找顺序：$FREE_MODELS_HOME/.env → 仓根 .env → 环境变量。只读 key 名对应值用于发请求，不打印值。
+key 查找顺序：$FREE_MODELS_HOME/.env →（未设时）~/.config/free-models/.env → 仓根 .env → 环境变量。
+只读 key 名对应值用于发请求，不打印值。
 纯 stdlib，无第三方依赖。
 """
 import argparse
@@ -33,6 +34,11 @@ def _env_candidates():
     cands = []
     if home:
         cands.append(os.path.join(home, ".env"))
+    else:
+        # 与运行时（free_models.paths.env_path）一致：未设 FREE_MODELS_HOME 时默认 ~/.config/free-models。
+        # 早先这里漏了这一跳，$FREE_MODELS_HOME 没导出的机器上所有 provider 都报「无 key」——
+        # 而 SKILL.md §4 早就写着「缺省 ~/.config/free-models/.env」，是脚本没兑现手册。
+        cands.append(os.path.join(os.path.expanduser("~"), ".config", "free-models", ".env"))
     cands.append(os.path.join(REPO_ROOT, ".env"))
     return cands
 
